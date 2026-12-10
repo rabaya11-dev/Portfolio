@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vensiel Rabaya | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5a1020;--deep:#3d0a15;--rose:#8a2a3c;--cream:#f6efe9;--ink:#2a0c12;--gold:#d9b27c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(160deg,#7a2236,#3d0a15 60%);background-attachment:fixed;color:var(--cream);line-height:1.55;padding:20px}
+.wrap{max-width:1100px;margin:auto}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+/* nav */
+nav{background:var(--cream);color:var(--maroon);border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 28px;position:sticky;top:10px;z-index:5;box-shadow:0 4px 18px #0004}
+nav b{letter-spacing:.12em}
+nav div a{color:var(--maroon);text-decoration:none;margin-left:22px;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+nav a:hover{text-decoration:underline}
+/* hero */
+.hero{background:var(--cream);color:var(--maroon);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px;padding:40px 28px 28px;border-radius:0 0 14px 14px;margin-bottom:18px;overflow:hidden}
+.hero h1{font-size:clamp(3.4rem,10vw,7rem);line-height:.9}
+.hero h1 span{display:block;font-size:clamp(2.4rem,7vw,4.6rem);color:var(--rose)}
+.script{font-family:Allura,cursive;font-size:clamp(2rem,5vw,3.2rem);margin-top:-6px;color:var(--ink)}
+.hero p{max-width:420px;margin:14px 0 20px;color:var(--ink)}
+.hero img{width:100%;max-height:480px;object-fit:cover;border-radius:12px;object-position:top}
+.btn{display:inline-block;background:var(--maroon);color:var(--cream);padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:600 .9rem Inter;margin-right:8px}
+.btn.alt{background:transparent;color:var(--maroon);border:2px solid var(--maroon)}
+.btn:hover{opacity:.85}
+/* bento */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--maroon);border:1px solid #ffffff22;border-radius:12px;padding:24px;box-shadow:0 6px 20px #0003}
+.card.light{background:var(--cream);color:var(--ink)}
+.card.light h2{color:var(--maroon)}
+.card h2{font-size:2rem;margin-bottom:10px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:.82rem}
+.light .tag{border-color:var(--rose);color:var(--rose)}
+.tag.filled{background:var(--gold);color:var(--deep)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:transparent;color:var(--cream);border:1px solid #ffffff55;padding:8px 16px;border-radius:30px;cursor:pointer;font:500 .85rem Inter}
+.tabs button.on{background:var(--cream);color:var(--maroon)}
+.role h3{font-size:1.7rem;color:var(--gold)}
+.role small{opacity:.8;display:block;margin-bottom:8px}
+.role ul{padding-left:20px}.role li{margin:4px 0}
+.stat{font-family:'Bebas Neue';font-size:3rem;line-height:1;color:var(--gold)}
+form{display:grid;gap:10px}
+input,textarea{width:100%;padding:11px 14px;border-radius:8px;border:1px solid #ffffff33;background:#00000033;color:var(--cream);font:inherit}
+input::placeholder,textarea::placeholder{color:#ffffff88}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;padding:26px 0 6px;opacity:.8;font-size:.85rem}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--maroon);padding:10px 20px;border-radius:30px;opacity:0;transition:.3s;pointer-events:none;font-weight:600}
+#toast.show{opacity:1}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}nav div a{margin:0 14px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <b id="navName"></b>
+  <div><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1 id="heroName"></h1>
+    <div class="script" id="heroScript"></div>
+    <p id="heroBlurb"></p>
+    <a class="btn" href="#contact">Hire Me</a>
+    <a class="btn alt" href="resume.docx" download>Download Résumé</a>
+  </div>
+  <img src="profile.jpg" alt="Profile picture">
+</header>
+
+<main class="grid">
+  <section class="card s7" id="about"><h2>About Me</h2><p id="aboutText"></p></section>
+  <section class="card light s5"><h2>At A Glance</h2><div id="glance"></div></section>
+
+  <section class="card s12" id="experience">
+    <h2>Work Experience</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="role" id="role"></div>
+  </section>
+
+  <section class="card s6" id="skills"><h2>Core Skills</h2><div class="tags" id="coreSkills"></div></section>
+  <section class="card light s6"><h2>Tools &amp; Technical</h2><div class="tags" id="techSkills"></div></section>
+
+  <section class="card s6"><h2>Education</h2><div id="edu"></div></section>
+  <section class="card s6"><h2>Certifications</h2><div class="tags" id="certs"></div>
+    <h2 style="margin-top:20px">Open To</h2><p id="openTo"></p></section>
+
+  <section class="card s12" id="contact">
+    <h2>Let's Work Together</h2>
+    <div class="grid" style="gap:24px">
+      <div class="s5" style="grid-column:span 5">
+        <p id="contactInfo"></p>
+        <div class="row">
+          <button class="btn" id="copyEmail" style="background:var(--cream);color:var(--maroon)">Copy Email</button>
+          <a class="btn alt" id="callLink" style="color:var(--cream);border-color:var(--cream)">Call</a>
+        </div>
+      </div>
+      <form id="form" style="grid-column:span 7">
+        <input id="fName" placeholder="Your name" required>
+        <input id="fEmail" type="email" placeholder="Your email" required>
+        <textarea id="fMsg" rows="4" placeholder="Your message" required></textarea>
+        <button class="btn" style="background:var(--cream);color:var(--maroon);justify-self:start">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const DATA = {
+  name: "Vensiel Rabaya",
+  first: "Vensiel", last: "Rabaya",
+  script: "Administrative Support Portfolio",
+  blurb: "Detail-oriented and organized administrative support professional. I keep records accurate, documents tidy, and daily operations running smoothly.",
+  about: "I have experience in document management, data entry, record verification, attendance monitoring, and customer assistance. I'm comfortable with Microsoft Excel and Google Workspace, pay close attention to detail, and adapt quickly to new systems.",
+  email: "vensielrabaya@gmail.com",
+  phone: "+63 967 802 7246",
+  location: "Davao City, Philippines",
+  glance: [["3","Roles held"],["2","Government offices"],["3","Programming certificates"]],
+  experience: [
+    { tab:"Treasury Office", title:"Student Employee – Treasury Office", org:"Local Government Unit – Roseller Lim", date:"May 2024 – June 2024",
+      points:["Assisted individuals with inquiries and administrative concerns","Organized and maintained documents and records","Reviewed submitted information and checked data for accuracy","Updated records and double-checked information to minimize errors"] },
+    { tab:"LDRRMO", title:"Student Employee – LDRRMO", org:"Local Government Unit – Roseller Lim", date:"April 2025 – May 2025",
+      points:["Assisted with administrative and documentation tasks","Organized information and maintained records","Reviewed and verified data before updating documents","Supported daily office activities and other assigned tasks"] },
+    { tab:"Vanzjon Snack Hauz", title:"Clerk", org:"Vanzjon Snack Hauz", date:"January 2023 – April 2024",
+      points:["Monitored employee attendance and recorded working hours","Organized and maintained attendance records","Checked timekeeping information for accuracy","Assisted with daily clerical and administrative responsibilities"] }
+  ],
+  core: ["Administrative Support","Data Entry & Verification","Document Management","Record Keeping","Customer Assistance","Email Communication","Spreadsheet Management","Attendance Monitoring","Expense Tracking","Organization & Time Management","Attention to Detail","Video Editing","Problem Solving"],
+  tech: ["Microsoft Excel","Google Sheets","Google Workspace","Microsoft Office","Canva","AI Tools"],
+  edu: { school:"Lyceum of the Philippines University – Davao", degree:"Bachelor of Science in Computer Engineering", note:"Currently in 2nd Year · Expected Graduation: 2029" },
+  certs: ["C++ Programming","Java Programming","Python Programming"],
+  openTo: "Remote administrative and operations support. Willing to learn logistics systems, shipment tracking procedures, and company-specific processes."
+};
+/* ===== END OF EDITABLE CONTENT ===== */
+
+const $ = id => document.getElementById(id);
+const tags = (arr, cls="") => arr.map(t => `<span class="tag ${cls}">${t}</span>`).join("");
+const toast = msg => { const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2000); };
+
+document.title = DATA.name + " | Portfolio";
+$("navName").textContent = DATA.name.toUpperCase();
+$("heroName").innerHTML = `${DATA.first}<span>${DATA.last}</span>`;
+$("heroScript").textContent = DATA.script;
+$("heroBlurb").textContent = DATA.blurb;
+$("aboutText").textContent = DATA.about;
+$("glance").innerHTML = DATA.glance.map(([n,l]) => `<div style="display:flex;align-items:center;gap:14px;margin:8px 0"><div class="stat" style="color:var(--maroon)">${n}</div><div>${l}</div></div>`).join("");
+$("coreSkills").innerHTML = tags(DATA.core);
+$("techSkills").innerHTML = tags(DATA.tech);
+$("certs").innerHTML = tags(DATA.certs, "filled");
+$("openTo").textContent = DATA.openTo;
+$("edu").innerHTML = `<h3 style="font-size:1.6rem;color:var(--gold)">${DATA.edu.degree}</h3><p>${DATA.edu.school}</p><p style="opacity:.8">${DATA.edu.note}</p>`;
+$("contactInfo").innerHTML = `${DATA.location}<br><a style="color:var(--gold)" href="mailto:${DATA.email}">${DATA.email}</a><br>${DATA.phone}`;
+$("callLink").href = "tel:" + DATA.phone.replace(/\s/g,"");
+$("foot").textContent = `© ${new Date().getFullYear()} ${DATA.name}`;
+
+// experience tabs
+function showRole(i){
+  const r = DATA.experience[i];
+  [...$("tabs").children].forEach((b,j)=>b.classList.toggle("on", i===j));
+  $("role").innerHTML = `<h3>${r.title}</h3><small>${r.org} · ${r.date}</small><ul>${r.points.map(p=>`<li>${p}</li>`).join("")}</ul>`;
+}
+DATA.experience.forEach((r,i)=>{ const b=document.createElement("button"); b.textContent=r.tab; b.onclick=()=>showRole(i); $("tabs").appendChild(b); });
+showRole(0);
+
+// copy email
+$("copyEmail").onclick = async () => {
+  try { await navigator.clipboard.writeText(DATA.email); toast("Email copied!"); }
+  catch { toast(DATA.email); }
+};
+
+// contact form -> opens the visitor's email app (swap for Formspree etc. later)
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const body = `${$("fMsg").value}\n\nFrom: ${$("fName").value} (${$("fEmail").value})`;
+  location.href = `mailto:${DATA.email}?subject=${encodeURIComponent("Portfolio inquiry from "+$("fName").value)}&body=${encodeURIComponent(body)}`;
+};
+</script>
+</body>
+</html>
